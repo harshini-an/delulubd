@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vicky 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand&family=Pacifico&family=Patrick+Hand&family=Handlee&display=swap" rel="stylesheet">
+
+<style>
+  
+*{margin:0;padding:0;box-sizing:border-box;}
+.sticker{
+  position:absolute;
+  width:210px;
+  mix-blend-mode: multiply;
+  background:transparent;
+}
+
+.dog{
+  bottom:20px;
+  right:150px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.rabbit{
+  bottom:20px;
+  left:150px;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* small floating animation */
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+body{
+  font-family:'Quicksand',sans-serif;
+  overflow:hidden;
+}
+
+/* FONTS */
+.hand{font-family:'Patrick Hand',cursive;}
+.cute{font-family:'Pacifico',cursive;}
+.soft{font-family:'Handlee',cursive;}
+
+/* SLIDES */
+.slide{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transition:opacity 0.8s ease;
+  padding:25px;
+}
+.active{opacity:1;z-index:2;}
+
+/* BACKGROUNDS */
+.s1{background:linear-gradient(#ffdce5,#ffeef3);}
+.s2{background:#efe6ff;}
+.s3{background:linear-gradient(#ffe0cc,#fff0e6);}
+.s4{background:linear-gradient(#d9f5f2,#ecfffd);}
+.s5{background:#fff4d9;}
+.s6{background:linear-gradient(#ffcce0,#ffe6f2);}
+
+/* TEXT */
+h1{font-size:38px;}
+h2{font-size:30px;}
+h3{font-size:24px;}
+p{font-size:18px;}
+
+.text{
+  max-width:520px;
+  line-height:1.8;
+  font-size:20px;
+  color:#444;
+}
+
+/* BUTTON */
+button{
+  margin-top:25px;
+  padding:14px 26px;
+  border:none;
+  border-radius:30px;
+  background:#ff7aa2;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* MUSIC */
+.music{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:white;
+  padding:12px;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:10;
+}
+
+/* BIG SLIDESHOW */
+.polaroids{
+  width:100%;
+  max-width:350px;
+  height:420px;
+  position:relative;
+  margin-top:30px;
+}
+
+.polaroid{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 12px 25px rgba(0,0,0,0.2);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:opacity 0.8s ease;
+}
+.polaroid.active{
+  opacity:1;
+}
+
+.polaroid img,
+.polaroid video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* CONFETTI */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+
+.paper{
+  background: #fffdf7;
+  padding: 10px 15px;
+  border-radius: 18px;
+  max-width: 700px;
+  width: 95%;
+  margin: 20px auto;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+
+  /* paper border feel */
+  border: 2px dashed #f3c6c6;
+
+  position: relative;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.paper::before{
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 25px;
+  background: #d8b4fe;
+  border-radius: 6px;
+  opacity: 0.7;
+}
+.paper .text{
+  text-align: left;
+  line-height: 2;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+  padding: 5px 10px;
+  max-width: 100%;
+}
+.paper{
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #fffdf7,
+      #fffdf7 28px,
+      #f1e4e4 29px
+    );
+} 
+.polaroid video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="song.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<!-- SLIDE 1 -->
+<div class="slide s1 active">
+  <h3 class="hand">hey</h3>
+  <h1 class="cute">vicky mama 😄🤍</h1>
+  <p class="soft">konjam time iruka?</p>
+  <button onclick="start()">click here man !! ✨</button>
+  <img src="dog.png.avif" class="sticker dog">
+  <img src="rabbit.png.avif" class="sticker rabbit">
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide s2">
+  <div class="text hand">
+    I have been waiting for this 13th of May 💗<br><br>
+    ennaku enna pandrathunu therila but i wanted you to feel special after seeing this 😅🫂.
+  </div>
+  <button onclick="next()">continue →</button>
+  <img src="rabbit.png.avif" class="sticker rabbit">
+  <img src="dog.png.avif" class="sticker dog">
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide s3">
+  <div class="text hand">
+    a small secret just for you 🤫<br><br>
+    to the most lovable and charming person on earth..<br>
+    thank you so much for all the care, affection and support!
+  </div>
+  <button onclick="next()">continue →</button>
+    <img src="dog.png.avif" class="sticker dog">
+    <img src="rabbit.png.avif" class="sticker rabbit">
+
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide s4">
+  <h3 class="cute">memories 🩵</h3>
+
+  <div class="polaroids">
+    <div class="polaroid ">
+        <video src="v1.mp4" autoplay loop muted></video>
+    </div>
+    <div class="polaroid">
+        <img src="p1.jpeg">
+    </div>
+    <div class="polaroid">
+        <img src="p2.jpeg">
+    </div>
+    <div class="polaroid">
+        <img src="p3.jpeg">
+    </div>
+    <div class="polaroid">
+        <img src="p4.jpeg">
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+  
+
+  <p class="soft">some little moments, big in my heart ♡</p>
+  <button onclick="next()">continue →</button>
+  <img src="rabbit.png.avif" class="sticker rabbit">
+  <img src="dog.png.avif" class="sticker dog">
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide s5">
+  <h3 class="cute">note for you 💛</h3>
+  <div class="paper">
+  <div class="text hand" style="text-align:left;">
+To my favorite person! Happiest birthday...🤍 I just want you to feel special...unga kita pesa start pannathuku aprm tha neraya visiyam change achu.. happiness increase achu and more... neega ennaku evalo special evalo important nu ithu valikum na ungakita sonnathu illa but you really mean something more special to me....🤍🥰 i feel happier and comfortable around you and your presence (kuda illa nalum speaking to you , atleast once in a day) means something big...  you deserve to be the happiest one on this planet  epayum ipdiyae happy ah sirichitae irunga ❤️. i don't know what's the actual bond between us and where it would eventually end , but whatever happens i just need this bond to stay the same forever, you're one of the greatest thing that have ever happened in my life 🫶 and once again happiest and charming birthday ever and never🫂❤️‍🩹 and thanks for being my kelamalae kaiyil vantha katti thangam💎🤍"  
+  </div>
+  </div>
+  <button onclick="next()">continue →</button>
+    <img src="dog.png.avif" class="sticker dog">
+    <img src="rabbit.png.avif" class="sticker rabbit">
+
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide s6">
+  <h1 class="cute">happy birthday ♡</h1>
+  <h2 class="hand">Mr.Bc Mannnnn 🫶</h2>
+  <p class="soft">stay the same, vicky ✨</p>
+  <img src="rabbit.png.avif" class="sticker rabbit">
+  <img src="dog.png.avif" class="sticker dog">
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  let password = prompt("Enter password 💗");
+
+if(password !== "vicky123"){
+  document.body.innerHTML = "<h2 style='text-align:center;margin-top:40vh;'>Access Denied 💔</h2>";
+}
+let slides=document.querySelectorAll(".slide");
+let current=0;
+let audio=document.getElementById("bgm");
+
+audio.volume=0.3;
+
+function show(i){
+  slides.forEach(s=>s.classList.remove("active"));
+  slides[i].classList.add("active");
+}
+
+function start(){
+  audio.volume = 0;
+  audio.play();
+
+  let v = 0;
+  let fade = setInterval(()=>{
+    if(v < 0.4){
+      v += 0.05;
+      audio.volume = v;
+    } else clearInterval(fade);
+  },200);
+
+  next();
+}
+
+function next(){
+  current++;
+  if(current<slides.length) show(current);
+  if(current===slides.length-1) confetti();
+}
+
+function toggleMusic(){
+  audio.paused?audio.play():audio.pause();
+}
+
+/* SLIDESHOW */
+let currentSlide=0;
+let memorySlides=document.querySelectorAll(".polaroid");
+
+function showMemory(i){
+  memorySlides.forEach(s=>s.classList.remove("active"));
+  memorySlides[i].classList.add("active");
+}
+
+setInterval(()=>{
+  currentSlide=(currentSlide+1)%memorySlides.length;
+  showMemory(currentSlide);
+},3000);
+
+/* UPLOAD */
+let uploadIndex=0;
+
+function uploadMedia(){
+  document.getElementById("fileInput").click();
+}
+
+document.getElementById("fileInput").addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  const reader=new FileReader();
+
+  reader.onload=function(e){
+    let container=memorySlides[uploadIndex];
+    container.innerHTML="";
+
+    if(file.type.startsWith("video")){
+      let vid=document.createElement("video");
+      vid.src=e.target.result;
+      vid.controls=true;
+      container.appendChild(vid);
+    }else{
+      let img=document.createElement("img");
+      img.src=e.target.result;
+      container.appendChild(img);
+    }
+
+    uploadIndex=(uploadIndex+1)%memorySlides.length;
+  }
+
+  reader.readAsDataURL(file);
+});
+
+/* CONFETTI */
+function confetti(){
+  let c=document.getElementById("confetti");
+  let ctx=c.getContext("2d");
+  c.width=innerWidth;
+  c.height=innerHeight;
+
+  let p=[];
+  for(let i=0;i<120;i++){
+    p.push({x:Math.random()*c.width,y:Math.random()*c.height,dy:2+Math.random()*3});
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    p.forEach(e=>{
+      ctx.fillRect(e.x,e.y,5,5);
+      e.y+=e.dy;
+      if(e.y>c.height)e.y=0;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+
+</body>
+</html>
